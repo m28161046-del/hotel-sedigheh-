@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هتل صدیقه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0f2438;
+    --navy-deep: #081420;
+    --gold: #d4a72c;
+    --gold-light: #f0cd5f;
+    --cream: #f7f2e7;
+    --ink: #1c2a35;
+    --green: #3f7d52;
+    --line: rgba(212,167,44,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Vazirmatn', sans-serif;
+    background: var(--navy-deep);
+    color: var(--cream);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+  }
+  .app{
+    width:100%;
+    max-width:460px;
+    min-height:100vh;
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    box-shadow: 0 0 60px rgba(0,0,0,0.5);
+  }
+  .ornament-line{
+    height:2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 32px;
+    opacity:0.6;
+  }
+  .screen{
+    display:none;
+    flex-direction:column;
+    flex:1;
+    padding: 40px 28px 36px;
+    animation: fadeIn 0.5s ease;
+  }
+  .screen.active{ display:flex; }
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---- Screen 1: Home ---- */
+  #screen-home{
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap: 28px;
+  }
+  .crest{
+    width:76px; height:76px;
+    border: 1.5px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 6px;
+  }
+  .hotel-name{
+    font-size: 44px;
+    font-weight:800;
+    letter-spacing: 1px;
+    color: var(--cream);
+    line-height:1.3;
+  }
+  .hotel-name span{
+    display:block;
+    font-size:16px;
+    font-weight:400;
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    margin-top:10px;
+  }
+  .tagline{
+    font-size:14px;
+    color: rgba(247,242,231,0.55);
+    max-width: 280px;
+    line-height:1.9;
+  }
+
+  /* ---- Buttons ---- */
+  .btn-gold{
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    color: var(--navy-deep);
+    border:none;
+    font-family:'Vazirmatn', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    cursor:pointer;
+    width:100%;
+    letter-spacing:0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    box-shadow: 0 6px 20px rgba(212,167,44,0.25);
+  }
+  .btn-gold:active{ transform: scale(0.98); }
+  .btn-gold:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+    box-shadow:none;
+  }
+  .btn-gold:disabled:active{ transform:none; }
+
+  /* ---- Header (steps 2-4) ---- */
+  .step-header{
+    margin-bottom: 30px;
+  }
+  .step-eyebrow{
+    font-size:12px;
+    color: var(--gold-light);
+    letter-spacing:3px;
+    font-weight:600;
+  }
+  .step-title{
+    font-size:24px;
+    font-weight:700;
+    margin-top:8px;
+    color: var(--cream);
+  }
+  .step-sub{
+    font-size:13px;
+    color: rgba(247,242,231,0.5);
+    margin-top:6px;
+  }
+
+  /* ---- Screen 2: Form ---- */
+  .field{
+    margin-bottom: 20px;
+  }
+  .field label{
+    display:block;
+    font-size:13px;
+    color: rgba(247,242,231,0.65);
+    margin-bottom: 8px;
+    font-weight:500;
+  }
+  .field label .req{ color: var(--gold-light); margin-right:3px; }
+  .field input{
+    width:100%;
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(212,167,44,0.2);
+    border-radius:10px;
+    padding: 14px 16px;
+    font-family:'Vazirmatn', sans-serif;
+    font-size:15px;
+    color: var(--cream);
+    outline:none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .field input::placeholder{ color: rgba(247,242,231,0.3); }
+  .field input:focus{
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.07);
+  }
+  .field input.invalid{
+    border-color: #c0505a;
+  }
+  .field .err-msg{
+    font-size:12px;
+    color:#e08a92;
+    margin-top:6px;
+    display:none;
+  }
+  .field .err-msg.show{ display:block; }
+  .spacer{ flex:1; }
+
+  /* ---- Screen 3: Week calendar ---- */
+  .week-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 18px;
+    padding: 6px 4px;
+  }
+  .nav-btn{
+    width:38px; height:38px;
+    border-radius:50%;
+    border: 1.5px solid var(--line);
+    background: rgba(255,255,255,0.03);
+    color: var(--gold-light);
+    font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+  .nav-btn:active{ background: rgba(212,167,44,0.15); }
+  .nav-btn:disabled{
+    opacity:0.25;
+    cursor:not-allowed;
+  }
+  .week-label{
+    font-size:13px;
+    color: rgba(247,242,231,0.6);
+    font-weight:500;
+  }
+  .day-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom: 24px;
+  }
+  .day-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(212,167,44,0.15);
+    border-radius:12px;
+    padding: 14px 18px;
+    cursor:pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.1s ease;
+  }
+  .day-row:active{ transform: scale(0.99); }
+  .day-row.selected{
+    background: linear-gradient(90deg, rgba(63,125,82,0.35), rgba(63,125,82,0.15));
+    border-color: var(--green);
+  }
+  .day-row .day-name{
+    font-size:15px;
+    font-weight:600;
+    color: var(--cream);
+  }
+  .day-row .day-date{
+    font-size:12px;
+    color: rgba(247,242,231,0.5);
+    margin-top:3px;
+  }
+  .day-row .day-status{
+    font-size:12px;
+    color: rgba(247,242,231,0.35);
+  }
+  .day-row.selected .day-status{
+    color: #8fd4a3;
+    font-weight:600;
+  }
+  .check-mark{
+    width:22px; height:22px;
+    border-radius:50%;
+    border: 1.5px solid rgba(212,167,44,0.3);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px;
+    color:transparent;
+    transition: all 0.25s ease;
+  }
+  .day-row.selected .check-mark{
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  /* ---- Screen 4: Guests ---- */
+  .guest-counter{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 26px;
+    margin: 30px 0 40px;
+  }
+  .counter-btn{
+    width:52px; height:52px;
+    border-radius:50%;
+    border: 1.5px solid var(--gold);
+    background: rgba(212,167,44,0.08);
+    color: var(--gold-light);
+    font-size:24px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition: background 0.2s ease;
+  }
+  .counter-btn:active{ background: rgba(212,167,44,0.25); }
+  .counter-value{
+    font-size:42px;
+    font-weight:800;
+    color: var(--cream);
+    min-width:60px;
+    text-align:center;
+  }
+  .counter-caption{
+    text-align:center;
+    font-size:13px;
+    color: rgba(247,242,231,0.45);
+    margin-top:-24px;
+    margin-bottom:30px;
+  }
+  .summary-box{
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(212,167,44,0.15);
+    border-radius:12px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    font-size:13px;
+    color: rgba(247,242,231,0.6);
+    line-height:2;
+  }
+  .summary-box b{ color: var(--gold-light); font-weight:600; }
+
+  /* ---- Screen 5: Confirmation ---- */
+  #screen-done{
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:20px;
+  }
+  .done-icon{
+    width:76px; height:76px;
+    border-radius:50%;
+    background: rgba(63,125,82,0.15);
+    border: 2px solid var(--green);
+    display:flex; align-items:center; justify-content:center;
+    font-size:34px;
+    color:#8fd4a3;
+  }
+  .done-title{
+    font-size:22px;
+    font-weight:700;
+    color: var(--cream);
+  }
+  .done-sub{
+    font-size:14px;
+    color: rgba(247,242,231,0.5);
+    max-width:260px;
+    line-height:1.9;
+  }
+  .done-details{
+    width:100%;
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(212,167,44,0.15);
+    border-radius:12px;
+    padding: 18px 20px;
+    font-size:13px;
+    color: rgba(247,242,231,0.7);
+    line-height:2.1;
+    text-align:right;
+    margin-top:10px;
+  }
+  .done-details b{ color: var(--gold-light); }
+
+  /* ---- Admin link on home ---- */
+  .admin-link{
+    position:absolute;
+    bottom: 18px;
+    left:0; right:0;
+    text-align:center;
+    font-size:12px;
+    color: rgba(247,242,231,0.3);
+    cursor:pointer;
+    letter-spacing:0.5px;
+  }
+  .admin-link:active{ color: rgba(247,242,231,0.55); }
+
+  /* ---- Admin: login ---- */
+  .admin-badge{
+    font-size:12px;
+    color: var(--gold-light);
+    letter-spacing:2px;
+    margin-bottom:8px;
+  }
+  .back-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:24px;
+    cursor:pointer;
+    color: rgba(247,242,231,0.5);
+    font-size:13px;
+  }
+  .back-row .arrow{ font-size:18px; color: var(--gold-light); }
+
+  /* ---- Admin: list ---- */
+  .admin-summary{
+    display:flex;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .admin-stat{
+    flex:1;
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(212,167,44,0.15);
+    border-radius:12px;
+    padding: 14px;
+    text-align:center;
+  }
+  .admin-stat .num{
+    font-size:24px;
+    font-weight:800;
+    color: var(--gold-light);
+  }
+  .admin-stat .lbl{
+    font-size:11px;
+    color: rgba(247,242,231,0.5);
+    margin-top:4px;
+  }
+  .guest-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(212,167,44,0.15);
+    border-radius:12px;
+    padding: 14px 16px;
+    margin-bottom:10px;
+    cursor:pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+  .guest-row:active{ transform: scale(0.99); background: rgba(212,167,44,0.08); }
+  .guest-row .g-name{
+    font-size:15px;
+    font-weight:600;
+    color: var(--cream);
+  }
+  .guest-row .g-meta{
+    font-size:12px;
+    color: rgba(247,242,231,0.45);
+    margin-top:3px;
+  }
+  .guest-row .g-arrow{
+    color: var(--gold-light);
+    font-size:16px;
+  }
+  .empty-state{
+    text-align:center;
+    color: rgba(247,242,231,0.35);
+    font-size:13px;
+    padding: 40px 0;
+  }
+  .admin-detail-card{
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(212,167,44,0.15);
+    border-radius:14px;
+    padding: 22px;
+  }
+  .detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(212,167,44,0.1);
+    font-size:14px;
+  }
+  .detail-row:last-child{ border-bottom:none; }
+  .detail-row .d-label{ color: rgba(247,242,231,0.45); }
+  .detail-row .d-value{ color: var(--cream); font-weight:600; text-align:left; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Screen 1: Home -->
+  <div class="screen active" id="screen-home">
+    <div class="crest">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
+        <path d="M32 4 L38 14 L26 14 Z" fill="#f0cd5f"/>
+        <circle cx="32" cy="8" r="2.2" fill="#f0cd5f"/>
+        <path d="M20 30 C20 18 44 18 44 30 L44 34 L20 34 Z" fill="#f0cd5f"/>
+        <path d="M24 30 C24 22 40 22 40 30 L40 32 L24 32 Z" fill="#0f2438"/>
+        <rect x="14" y="34" width="6" height="20" fill="#f0cd5f"/>
+        <rect x="44" y="34" width="6" height="20" fill="#f0cd5f"/>
+        <path d="M11 34 L17 28 L23 34 Z" fill="#f0cd5f"/>
+        <path d="M41 34 L47 28 L53 34 Z" fill="#f0cd5f"/>
+        <rect x="20" y="34" width="24" height="22" fill="#f0cd5f" opacity="0.85"/>
+        <rect x="26" y="40" width="4" height="16" fill="#0f2438"/>
+        <rect x="34" y="40" width="4" height="16" fill="#0f2438"/>
+        <rect x="10" y="56" width="44" height="3" fill="#f0cd5f"/>
+      </svg>
+    </div>
+    <div class="hotel-name">هتل صدیقه<span>اقامتی به یاد ماندنی</span></div>
+    <div class="tagline">تجربه‌ای آرام و اصیل از مهمان‌نوازی، در قلب شهر</div>
+    <div style="width:100%; margin-top:10px;">
+      <button class="btn-gold" onclick="goTo('screen-form')">رزرو</button>
+    </div>
+    <div class="admin-link" onclick="goTo('screen-admin-login')">ورود ادمین</div>
+  </div>
+
+  <!-- Admin: Login -->
+  <div class="screen" id="screen-admin-login">
+    <div class="back-row" onclick="goTo('screen-home')"><span class="arrow">&#8250;</span> بازگشت</div>
+    <div class="step-header">
+      <div class="admin-badge">پنل مدیریت</div>
+      <div class="step-title">ورود ادمین</div>
+      <div class="step-sub">هتل صدیقه</div>
+    </div>
+    <div class="field">
+      <label>رمز عبور</label>
+      <input type="password" id="admin-pass" placeholder="رمز عبور را وارد کنید">
+      <div class="err-msg" id="err-admin-pass">رمز عبور اشتباه است</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-gold" onclick="checkAdminLogin()">ورود</button>
+  </div>
+
+  <!-- Admin: List -->
+  <div class="screen" id="screen-admin-list">
+    <div class="back-row" onclick="adminLogout()"><span class="arrow">&#8250;</span> خروج از پنل</div>
+    <div class="step-header">
+      <div class="admin-badge">پنل مدیریت</div>
+      <div class="step-title">لیست رزروها</div>
+    </div>
+    <div class="admin-summary">
+      <div class="admin-stat"><div class="num" id="stat-total">0</div><div class="lbl">مجموع رزرو</div></div>
+      <div class="admin-stat"><div class="num" id="stat-guests">0</div><div class="lbl">مجموع نفرات</div></div>
+    </div>
+    <div id="admin-list-container"></div>
+  </div>
+
+  <!-- Admin: Detail -->
+  <div class="screen" id="screen-admin-detail">
+    <div class="back-row" onclick="goTo('screen-admin-list')"><span class="arrow">&#8250;</span> بازگشت به لیست</div>
+    <div class="step-header">
+      <div class="admin-badge">جزئیات رزرو</div>
+      <div class="step-title" id="detail-name"></div>
+    </div>
+    <div class="admin-detail-card" id="admin-detail-card"></div>
+  </div>
+
+  <!-- Screen 2: Form -->
+  <div class="screen" id="screen-form">
+    <div class="step-header">
+      <div class="step-eyebrow">مرحله ۱ از ۳</div>
+      <div class="step-title">اطلاعات شما</div>
+      <div class="step-sub">لطفاً فیلدهای زیر را تکمیل کنید</div>
+    </div>
+
+    <div class="field">
+      <label>نام<span class="req">*</span></label>
+      <input type="text" id="fname" placeholder="مثال: علی">
+      <div class="err-msg" id="err-fname">وارد کردن نام الزامی است</div>
+    </div>
+    <div class="field">
+      <label>نام خانوادگی<span class="req">*</span></label>
+      <input type="text" id="lname" placeholder="مثال: رضایی">
+      <div class="err-msg" id="err-lname">وارد کردن نام خانوادگی الزامی است</div>
+    </div>
+    <div class="field">
+      <label>شماره همراه<span class="req">*</span></label>
+      <input type="tel" id="phone" placeholder="مثال: 09121234567" inputmode="numeric" maxlength="11">
+      <div class="err-msg" id="err-phone">شماره همراه معتبر وارد کنید (۱۱ رقم)</div>
+    </div>
+
+    <div class="spacer"></div>
+    <button class="btn-gold" onclick="validateForm()">بعدی</button>
+  </div>
+
+  <!-- Screen 3: Week calendar -->
+  <div class="screen" id="screen-calendar">
+    <div class="step-header">
+      <div class="step-eyebrow">مرحله ۲ از ۳</div>
+      <div class="step-title">انتخاب تاریخ</div>
+      <div class="step-sub">روز مورد نظر برای اقامت را انتخاب کنید</div>
+    </div>
+
+    <div class="week-nav">
+      <button class="nav-btn" id="btn-next-week">&#8249;</button>
+      <div class="week-label" id="week-label"></div>
+      <button class="nav-btn" id="btn-prev-week">&#8250;</button>
+    </div>
+
+    <div class="day-list" id="day-list"></div>
+
+    <div class="spacer"></div>
+    <button class="btn-gold" id="btn-calendar-next" onclick="validateCalendar()" disabled>بعدی</button>
+  </div>
+
+  <!-- Screen 4: Guests -->
+  <div class="screen" id="screen-guests">
+    <div class="step-header">
+      <div class="step-eyebrow">مرحله ۳ از ۳</div>
+      <div class="step-title">تعداد نفرات</div>
+      <div class="step-sub">چند نفر در این اقامت حضور دارند؟</div>
+    </div>
+
+    <div class="guest-counter">
+      <button class="counter-btn" onclick="changeGuests(1)">+</button>
+      <div class="counter-value" id="guest-count">1</div>
+      <button class="counter-btn" onclick="changeGuests(-1)">−</button>
+    </div>
+    <div class="counter-caption">حداقل ۱ نفر</div>
+
+    <div class="summary-box" id="summary-box"></div>
+
+    <div class="spacer"></div>
+    <button class="btn-gold" onclick="submitReservation(this)">ثبت</button>
+  </div>
+
+  <!-- Screen 5: Done -->
+  <div class="screen" id="screen-done">
+    <div class="done-icon">&#10003;</div>
+    <div class="done-title">اطلاعات شما ثبت شد</div>
+    <div class="done-sub">همکاران هتل صدیقه به‌زودی برای هماهنگی نهایی با شما تماس می‌گیرند</div>
+    <div class="done-details" id="done-details"></div>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script>
+  // ====== تنظیمات Firebase ======
+  // این مقادیر را بعد از ساخت پروژه در Firebase (طبق راهنما) از « Project settings › Your apps » کپی کنید.
+  const firebaseConfig = {
+    apiKey: "PASTE_YOUR_API_KEY_HERE",
+    authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+    projectId: "PASTE_YOUR_PROJECT_ID",
+    storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+    messagingSenderId: "PASTE_YOUR_SENDER_ID",
+    appId: "PASTE_YOUR_APP_ID"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+
+  // این ایمیل فقط یک شناسه‌ی داخلی برای ورود ادمین است؛ باید دقیقاً همین را
+  // در بخش Authentication > Users در Firebase به‌عنوان یک کاربر بسازید (با رمز دلخواه خودتان).
+  const ADMIN_EMAIL = 'admin@hotel-sedigheh.app';
+
+  const weekdayNames = ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+  const monthNames = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+  let weekOffset = 0;
+  let selectedDates = new Set(); // e.g. "2026-8-27"
+  let guestCount = 1;
+  let userData = { fname:'', lname:'', phone:'' };
+
+  function goTo(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // ---- Screen 2: form validation ----
+  function validateForm(){
+    const fname = document.getElementById('fname');
+    const lname = document.getElementById('lname');
+    const phone = document.getElementById('phone');
+    let valid = true;
+
+    if(fname.value.trim() === ''){
+      fname.classList.add('invalid');
+      document.getElementById('err-fname').classList.add('show');
+      valid = false;
+    } else {
+      fname.classList.remove('invalid');
+      document.getElementById('err-fname').classList.remove('show');
+    }
+
+    if(lname.value.trim() === ''){
+      lname.classList.add('invalid');
+      document.getElementById('err-lname').classList.add('show');
+      valid = false;
+    } else {
+      lname.classList.remove('invalid');
+      document.getElementById('err-lname').classList.remove('show');
+    }
+
+    const phoneDigits = phone.value.trim();
+    const phoneValid = /^09\d{9}$/.test(phoneDigits);
+    if(!phoneValid){
+      phone.classList.add('invalid');
+      document.getElementById('err-phone').classList.add('show');
+      valid = false;
+    } else {
+      phone.classList.remove('invalid');
+      document.getElementById('err-phone').classList.remove('show');
+    }
+
+    if(valid){
+      userData.fname = fname.value.trim();
+      userData.lname = lname.value.trim();
+      userData.phone = phoneDigits;
+      renderWeek();
+      goTo('screen-calendar');
+    }
+  }
+
+  // clear error state as user types
+  ['fname','lname','phone'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', function(){
+      this.classList.remove('invalid');
+      document.getElementById('err-'+id).classList.remove('show');
+    });
+  });
+
+  // ---- Screen 3: week calendar ----
+  function dateKey(d){
+    return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  }
+
+  function renderWeek(){
+    const list = document.getElementById('day-list');
+    list.innerHTML = '';
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const startDate = new Date(today);
+    startDate.setDate(today.getDate() + weekOffset*7);
+
+    const endDate = new Date(startDate);
+    endDate.setDate(startDate.getDate()+6);
+
+    document.getElementById('week-label').textContent =
+      `${startDate.getDate()} ${monthNames[startDate.getMonth()]} تا ${endDate.getDate()} ${monthNames[endDate.getMonth()]}`;
+
+    document.getElementById('btn-prev-week').disabled = false;
+    document.getElementById('btn-next-week').disabled = (weekOffset === 0);
+
+    for(let i=0;i<7;i++){
+      const d = new Date(startDate);
+      d.setDate(startDate.getDate()+i);
+      const key = dateKey(d);
+
+      const isSelected = selectedDates.has(key);
+      const row = document.createElement('div');
+      row.className = 'day-row' + (isSelected ? ' selected' : '');
+      row.onclick = () => toggleDay(key);
+
+      row.innerHTML = `
+        <div>
+          <div class="day-name">${weekdayNames[d.getDay()]}</div>
+          <div class="day-date">${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="day-status">${isSelected ? 'انتخاب شده' : 'موجود'}</div>
+          <div class="check-mark">&#10003;</div>
+        </div>
+      `;
+      list.appendChild(row);
+    }
+  }
+
+  function toggleDay(key){
+    if(selectedDates.has(key)){
+      selectedDates.delete(key); // cancel
+    } else {
+      selectedDates.add(key);
+    }
+    renderWeek();
+    updateCalendarNextBtn();
+  }
+
+  function updateCalendarNextBtn(){
+    document.getElementById('btn-calendar-next').disabled = (selectedDates.size === 0);
+  }
+
+  document.getElementById('btn-prev-week').onclick = () => { weekOffset = Math.max(0, weekOffset-1); renderWeek(); };
+  document.getElementById('btn-next-week').onclick = () => { weekOffset += 1; renderWeek(); };
+
+  function validateCalendar(){
+    if(selectedDates.size === 0) return;
+    document.getElementById('guest-count').textContent = guestCount;
+    updateGuestSummary();
+    goTo('screen-guests');
+  }
+
+  function formatSelectedDates(){
+    // sort keys chronologically and format as a readable list
+    const sorted = Array.from(selectedDates).map(k => {
+      const [y,m,d] = k.split('-').map(Number);
+      return { y, m, d, obj: new Date(y, m-1, d) };
+    }).sort((a,b) => a.obj - b.obj);
+
+    return sorted.map(item =>
+      `${weekdayNames[item.obj.getDay()]} ${item.d} ${monthNames[item.m-1]}`
+    ).join('، ');
+  }
+
+  // ---- Screen 4: guests ----
+  function changeGuests(delta){
+    guestCount = Math.max(1, guestCount + delta);
+    document.getElementById('guest-count').textContent = guestCount;
+    updateGuestSummary();
+  }
+
+  function updateGuestSummary(){
+    document.getElementById('summary-box').innerHTML =
+      `مهمان: <b>${userData.fname} ${userData.lname}</b><br>
+       روزهای اقامت (${selectedDates.size} شب): <b>${formatSelectedDates()}</b><br>
+       تعداد نفرات: <b>${guestCount} نفر</b>`;
+  }
+
+  async function submitReservation(submitBtn){
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'در حال ثبت...';
+
+    const record = {
+      fname: userData.fname,
+      lname: userData.lname,
+      phone: userData.phone,
+      dates: Array.from(selectedDates),
+      datesLabel: formatSelectedDates(),
+      nights: selectedDates.size,
+      guestCount: guestCount,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    try{
+      await db.collection('reservations').add(record);
+
+      document.getElementById('done-details').innerHTML =
+        `نام: <b>${userData.fname} ${userData.lname}</b><br>
+         شماره تماس: <b>${userData.phone}</b><br>
+         روزهای اقامت (${selectedDates.size} شب): <b>${formatSelectedDates()}</b><br>
+         تعداد نفرات: <b>${guestCount} نفر</b>`;
+
+      goTo('screen-done');
+    } catch(err){
+      console.error('Firestore error:', err);
+      alert('متأسفانه ثبت رزرو با خطا مواجه شد. لطفاً دوباره تلاش کنید.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'ثبت';
+    }
+  }
+
+  // ---- Admin panel ----
+  // ورود ادمین با Firebase Authentication انجام می‌شود (نه رمز داخل کد).
+  // رمز واقعی هیچ‌جا در این فایل ذخیره نمی‌شود؛ فقط در کنسول Firebase تنظیم می‌شود.
+  let adminFailedAttempts = 0;
+  let adminLockUntil = 0;
+
+  async function checkAdminLogin(){
+    const passInput = document.getElementById('admin-pass');
+    const errBox = document.getElementById('err-admin-pass');
+    const now = Date.now();
+
+    if(now < adminLockUntil){
+      const secsLeft = Math.ceil((adminLockUntil - now)/1000);
+      errBox.textContent = `تعداد تلاش‌های ناموفق زیاد بود. لطفاً ${secsLeft} ثانیه دیگر دوباره امتحان کنید`;
+      errBox.classList.add('show');
+      passInput.classList.add('invalid');
+      return;
+    }
+
+    try{
+      await auth.signInWithEmailAndPassword(ADMIN_EMAIL, passInput.value);
+      passInput.classList.remove('invalid');
+      errBox.classList.remove('show');
+      passInput.value = '';
+      adminFailedAttempts = 0;
+      loadAdminList();
+      goTo('screen-admin-list');
+    } catch(err){
+      console.error('Auth error:', err);
+      adminFailedAttempts++;
+      passInput.classList.add('invalid');
+      if(adminFailedAttempts >= 5){
+        adminLockUntil = Date.now() + 60000;
+        adminFailedAttempts = 0;
+        errBox.textContent = 'تعداد تلاش‌های ناموفق زیاد بود. لطفاً ۶۰ ثانیه دیگر دوباره امتحان کنید';
+      } else {
+        errBox.textContent = 'رمز عبور اشتباه است';
+      }
+      errBox.classList.add('show');
+    }
+  }
+
+  function adminLogout(){
+    auth.signOut();
+    goTo('screen-home');
+  }
+
+  let adminReservations = [];
+
+  async function loadAdminList(){
+    const container = document.getElementById('admin-list-container');
+    container.innerHTML = '<div class="empty-state">در حال بارگذاری...</div>';
+
+    try{
+      const snapshot = await db.collection('reservations').orderBy('createdAt', 'desc').get();
+
+      if(snapshot.empty){
+        adminReservations = [];
+        container.innerHTML = '<div class="empty-state">هنوز هیچ رزروی ثبت نشده است</div>';
+        document.getElementById('stat-total').textContent = '0';
+        document.getElementById('stat-guests').textContent = '0';
+        return;
+      }
+
+      const records = [];
+      snapshot.forEach(doc => records.push({ id: doc.id, data: doc.data() }));
+      adminReservations = records;
+
+      document.getElementById('stat-total').textContent = records.length;
+      document.getElementById('stat-guests').textContent =
+        records.reduce((sum, r) => sum + (r.data.guestCount || 0), 0);
+
+      container.innerHTML = '';
+      records.forEach((r, idx) => {
+        const row = document.createElement('div');
+        row.className = 'guest-row';
+        row.onclick = () => showAdminDetail(idx);
+        row.innerHTML = `
+          <div>
+            <div class="g-name">${r.data.fname} ${r.data.lname}</div>
+            <div class="g-meta">${r.data.phone} · ${r.data.nights} شب · ${r.data.guestCount} نفر</div>
+          </div>
+          <div class="g-arrow">&#8249;</div>
+        `;
+        container.appendChild(row);
+      });
+    } catch(err){
+      console.error('Firestore list error:', err);
+      container.innerHTML = '<div class="empty-state">خطا در بارگذاری اطلاعات (دسترسی رد شد یا اتصال برقرار نیست)</div>';
+    }
+  }
+
+  function showAdminDetail(idx){
+    const r = adminReservations[idx];
+    if(!r) return;
+    const d = r.data;
+
+    document.getElementById('detail-name').textContent = `${d.fname} ${d.lname}`;
+
+    const createdLabel = d.createdAt && d.createdAt.toDate
+      ? d.createdAt.toDate().toLocaleString('fa-IR')
+      : '—';
+
+    document.getElementById('admin-detail-card').innerHTML = `
+      <div class="detail-row"><span class="d-label">نام</span><span class="d-value">${d.fname}</span></div>
+      <div class="detail-row"><span class="d-label">نام خانوادگی</span><span class="d-value">${d.lname}</span></div>
+      <div class="detail-row"><span class="d-label">شماره همراه</span><span class="d-value">${d.phone}</span></div>
+      <div class="detail-row"><span class="d-label">تعداد نفرات</span><span class="d-value">${d.guestCount} نفر</span></div>
+      <div class="detail-row"><span class="d-label">تعداد شب‌ها</span><span class="d-value">${d.nights} شب</span></div>
+      <div class="detail-row"><span class="d-label">روزهای اقامت</span><span class="d-value">${d.datesLabel}</span></div>
+      <div class="detail-row"><span class="d-label">زمان ثبت</span><span class="d-value">${createdLabel}</span></div>
+    `;
+    goTo('screen-admin-detail');
+  }
+  document.getElementById('admin-pass').addEventListener('input', function(){
+    this.classList.remove('invalid');
+    document.getElementById('err-admin-pass').classList.remove('show');
+  });
+  document.getElementById('admin-pass').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') checkAdminLogin();
+  });
+</script>
+
+</body>
+</html>
